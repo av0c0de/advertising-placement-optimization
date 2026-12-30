@@ -255,7 +255,7 @@ async function Predict()
       var map_marker = new L.marker([
         element[0],
         element[1]
-      ] ).bindPopup(`<p>Охват ${element[2]}</p>`).addTo(map);
+      ] ).bindPopup(`<p>Reach ${element[2]}</p>`).addTo(map);
       map_marker._icon.style.filter = "hue-rotate(150deg)";
       MARKERS.push(map_marker)
     }
@@ -335,7 +335,7 @@ else{
       var map_marker = new L.marker([
         element[0],
         element[1]
-      ] ).bindPopup(`<p>Охват ${element[2]}</p>`).addTo(map);
+      ] ).bindPopup(`<p>Reach ${element[2]}</p>`).addTo(map);
       map_marker._icon.style.filter = "hue-rotate(150deg)";
 
       MARKERS.push(map_marker)

@@ -89,16 +89,16 @@ class DensityRegressor():
         return den
 
     def predict_points(self, aud, points=None, sorted=True, top_k=None, score=False):
-        '''Предсказать точки размещения для заданной целевой аудитории, параметры:
-        aud - целевая аудитория в виде словаря
+        '''Predict placement points for a target audience. Parameters:
+        aud - target audience as a dictionary
         {'name': 'All 18+', 'gender': 'female', 'ageFrom': 18, 'ageTo': 100, 'income': 'abc'};
-        points - подмножество точек в виде серии словарей
+        points - subset of points as a series of dictionaries
         0      {'lat': '55.573691', 'lon': '37.631423', 'azim...
         1      {'lat': '55.584765', 'lon': '37.712454', 'azim...;
-        sorted - сортировать;
-        top_k - выбрать лучшие k точек;
-        score - добавить скор для суммы полученных точек
-        (в виде кортежа с датафрэймом точек).'''
+        sorted - sort points by weight;
+        top_k - select the best k points;
+        score - also return the score of the selected points combined
+        (as a tuple with the points dataframe).'''
         if points is None:
             den = pd.DataFrame({'points': self.locs.apply(lambda x: [x]).tolist()})
         else:
@@ -129,8 +129,8 @@ class DensityRegressor():
         return out
 
     def predict(self, test):
-        '''Сделать предсказание на тестовом
-        наборе данных.'''
+        '''Make a prediction on the test
+        dataset.'''
         for cnt in ['gender', 'ageFrom', 'ageTo', 'income']:
             test[cnt] = test['targetAudience'].apply(lambda x: x[cnt])
         test['ageFrom,ageTo'] = test.apply(lambda x: [x['ageFrom'], x['ageTo']], axis=1)

@@ -14,13 +14,13 @@ UPLOAD_FOLDER = ''
 
 
 def get_all_markers_storage() -> pd.DataFrame:
-    """Получение координат всех точек"""
+    """Get the coordinates of all points"""
     df = pd.read_csv(PATH_TO_MARKS)
     return df.apply(lambda row: {"lat": row['lat'], "lon": row['lon']}, axis=1)
 
 
 def take_information_from_file_storage(file, filename: str, dr) -> bool:
-    """ Дополнение файла точками, если охват для новых точек отсутствует, предсказание его с помощью модели """
+    """ Add new points to the file. If their reach is missing, predict it with the model """
     path = os.path.join(UPLOAD_FOLDER, filename)
     file.save(path)
     df = pd.read_json(path)
@@ -42,14 +42,14 @@ def take_information_from_file_storage(file, filename: str, dr) -> bool:
 
 
 def geo_storage() -> str:
-    """Выгрузка файла с координатами полигонов"""
+    """Load the file with polygon coordinates"""
     with open('mo.json', encoding='utf8') as f:
         j = json.load(f)
     return json.dumps(j, ensure_ascii=False)
 
 
 def filter_storage(data: dict) -> dict:
-    """Отбор точек, находящихся в выделеных полигонах"""
+    """Select the points inside the chosen polygons"""
     params = data['params']
     df = pd.read_csv(PATH_TO_MARKS)
 

@@ -17,13 +17,13 @@ def allowed_file(filename):
 
 @app.route("/")
 def index():
-    """Основная страница"""
+    """Main page"""
     return render_template("index.html")
 
 
 @app.route("/api/uploadmarkerfile", methods=["POST"])
 def upload_markerfile():
-    """Загрузка файла на сервер"""
+    """Upload a file to the server"""
     file = request.files["file"]
 
     if file and allowed_file(file.filename):
@@ -35,20 +35,20 @@ def upload_markerfile():
 
 @app.route("/api/predict", methods=["POST"])
 def predict():
-    """Предсказание координат топ k точек для выделенных полигонов и для всей карты"""
+    """Predict the top k points for the selected polygons or the whole map"""
 
     number = request.json["number"]
     if request.json.get("coordinates", -1) != -1:
         marks = filter_storage(request.json)
-        predicted_coordinates = dr.predict_points(request.json["params"], points=marks, top_k=number, sorted=False)
+        predicted_coordinates = dr.predict_points(request.json["params"], points=marks, top_k=number)
     else:
-        predicted_coordinates = dr.predict_points(request.json["params"], top_k=number, sorted=False)
+        predicted_coordinates = dr.predict_points(request.json["params"], top_k=number)
     return {"predicted_coordinates": predicted_coordinates[["lat", "lon", "weights"]].values.tolist()}, 201
 
 
 @app.route("/api/heatmappredict", methods=["POST"])
 def heat_map_predict():
-    """Предсказание координат точек для тепловой карты"""
+    """Predict points for the heatmap"""
 
     predicted_coordinates = dr.predict_points(request.json["params"], sorted=False)
     return {"predicted_coordinates": predicted_coordinates[["lat", "lon", "weights"]].values.tolist()}, 201
@@ -56,7 +56,7 @@ def heat_map_predict():
 
 @app.route("/api/sendgeo", methods=["POST"])
 def send_geo():
-    """Отправка на сервер координат полигонов"""
+    """Return polygon coordinates"""
     return geo_storage()
 
 
